@@ -11,6 +11,7 @@ import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 
@@ -18,6 +19,7 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class UserService {
     private final UserRepository users;
+    private final PasswordEncoder passwordEncoder;
 
     @Transactional
     public UserDto create(UserCreateDto dto) {
@@ -26,7 +28,7 @@ public class UserService {
         }
         User user = new User();
         user.setUsername(dto.username());
-        user.setPassword(dto.password());
+        user.setPassword(passwordEncoder.encode(dto.password()));
 
         return UserMapper.toDto(users.save(user));
     }
